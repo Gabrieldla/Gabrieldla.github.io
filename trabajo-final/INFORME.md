@@ -299,11 +299,13 @@ El cuerpo del mensaje explica el síntoma, la causa, la solución y lo que **no*
 
 ### Respuesta al code review
 
-**Al momento de este informe no hay review humano todavía.** Lo que sí hubo fue respuesta automática del proyecto:
+**Al 01/12/2026 no hay review humano, y por tanto no hay nada que responder.** Lo decimos con el dato delante: el historial del PR son seis eventos, todos de bots o nuestros. Lo que sí hubo fue respuesta automática del proyecto:
 
-- Los checks de **DCO**, **issue vinculada** y **Snyk** (licencias y seguridad) pasaron.
+- Los checks de **DCO**, **issue vinculada** y **Snyk** (licencias y seguridad) pasaron, y se volvieron a ejecutar al reescribir el commit.
 - Un bot etiquetó el PR con `backport-requested`, `release-1.28` y `release-1.30`. Eso significa que, si se acepta, el arreglo se llevará también a las versiones ya publicadas — lo correcto para un *bug fix*, porque quien hoy tenga 1.28 en producción sufre este problema.
 - Los workflows pesados (CI, CodeQL) quedaron en `action_required`: GitHub no los ejecuta automáticamente en el primer PR de un contribuidor desconocido, hasta que un mantenedor lo autoriza. No es un fallo del código.
+
+**El proyecto no está parado.** El 01/12 mezclaron cinco PR, y desde el nuestro (#11917) hasta hoy (#12063) han pasado unos 150. La cola existe y nosotros no estamos en ella: es lo que le ocurre a quien contribuye por primera vez. Tampoco nos adelantó nadie — el último cambio a `subscription_controller_sql.go` en el repositorio oficial es de septiembre de 2025, así que el bug sigue sin arreglar y esta sigue siendo la única propuesta abierta.
 
 ---
 
@@ -378,15 +380,16 @@ Verificado contra la API de GitHub el **01/12/2026**.
 | | |
 |---|---|
 | **Estado** | **Abierto** desde el 13/11/2026 |
-| Cambios | +234 / −12 en 2 archivos |
+| Cambios | +234 / −12 en 2 archivos, en un solo commit |
+| Autoría | Gabriel De la Rivera, con Rafael Alarcón Romero como co-autor |
 | Checks automáticos | DCO ✅ · issue vinculada ✅ · Snyk licencias ✅ · Snyk seguridad ✅ |
-| CI completo | A la espera de autorización de un mantenedor (normal en un primer PR) |
-| Review humano | Todavía no |
-| Etiquetas puestas por el proyecto | `backport-requested`, `release-1.28`, `release-1.30` |
+| CI completo del proyecto | **No ejecutado.** GitHub no lo lanza en el primer PR de un contribuidor externo hasta que un mantenedor lo autoriza |
+| Review humano | **Ninguno.** 17 días sin que ningún mantenedor comente el PR |
+| Etiquetas | `backport-requested`, `release-1.28`, `release-1.30` |
 
-Las etiquetas de backport las pone un bot **por defecto en todos los PR**, no un mantenedor: lo dice el propio comentario automático. Lo anotamos así para no presumir de una señal que no existe. Lo que sí significa es que, si nadie las quita, el arreglo también llegaría a las ramas 1.28 y 1.30 cuando se mezcle.
+Las etiquetas de backport las pone un bot **por defecto en todos los PR**, no un mantenedor: lo dice su propio comentario automático. Lo anotamos así para no presumir de una señal que no existe. Lo que sí significa es que, si nadie las quita, el arreglo también llegaría a las ramas 1.28 y 1.30 cuando se mezcle.
 
----
+**Sobre la ausencia de review.** El historial completo del PR son seis eventos: tres etiquetas de `cnpg-bot`, un comentario de `github-actions[bot]` y dos acciones nuestras. Ningún mantenedor ha intervenido. No lo presentamos como un problema del trabajo: en un proyecto con 9.549 estrellas, los mantenedores revisan primero a quien ya conocen, y el propio enunciado del curso lo contempla — *«un PR bien hecho que sigue en review vale lo mismo que uno mergeado»*. Lo registramos porque la alternativa, dejarlo sin decir, sería peor.
 
 ## Uso de IA
 
