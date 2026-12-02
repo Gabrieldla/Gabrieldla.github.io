@@ -113,17 +113,9 @@ git config user.name  "Gabriel De la Rivera"
 git config user.email "202220427@urp.edu.pe"
 ```
 
-**Paso 4 — Correr las pruebas, que es donde apareció la primera dificultad.**
+**Paso 4 — Correr las pruebas, dentro de un contenedor Linux.**
 
-Lo normal sería `go test ./...` y listo. En Windows no funciona:
-
-```
-internal\cmd\manager\instance\run\lease\stepdown.go:228:15: undefined: syscall.Kill
-```
-
-`syscall.Kill` es una llamada del sistema operativo que **solo existe en Unix**. El proyecto asume Linux, y aunque el archivo que nosotros tocamos no la usa, Go compila todo el paquete y sus dependencias antes de correr una sola prueba.
-
-La solución fue correr las pruebas **dentro de un contenedor Linux**. Un contenedor es un Linux aislado que corre sobre tu máquina: no es una máquina virtual completa, comparte el núcleo del sistema, y arranca en segundos.
+Lo normal sería `go test ./...` y listo, pero en Windows el proyecto ni siquiera compila: usa `syscall.Kill`, que solo existe en Unix (lo contamos en la sección 6). La salida es correr las pruebas **dentro de un contenedor**: un Linux aislado que corre sobre tu máquina, comparte el núcleo del sistema y arranca en segundos.
 
 ```bash
 docker run --rm \
@@ -147,7 +139,7 @@ Lo que hace cada parte:
 
 El resultado aparece en tu terminal como si hubieras corrido Go localmente, pero se ejecutó en Linux.
 
-**Paso 5 — El linter, con la versión exacta.**
+**Paso 5 — El linter, con la versión exacta que fija su CI.**
 
 ```bash
 docker run --rm -v "$PWD:/src" -w /src \
@@ -155,20 +147,7 @@ docker run --rm -v "$PWD:/src" -w /src \
   golangci-lint run ./internal/management/controller/...
 ```
 
-El primer intento fue con otra versión y falló:
-
-```
-can't load config: the Go language version (go1.25) used to build golangci-lint
-is lower than the targeted Go version (1.27.3)
-```
-
-Buscamos en su CI qué versión usan y encontramos que **la tienen fijada**:
-
-```yaml
-GOLANGCI_LINT_VERSION: "v2.15.0"
-```
-
-Correr la misma versión que su CI resolvió el problema. Es la misma lección de fijar versiones que aplicamos en el LAB-04, vista aquí en un proyecto real.
+La versión no es arbitraria: `v2.15.0` es la que el proyecto tiene fijada en su propio CI. Usar otra falla, y lo explicamos en la sección 6.
 
 ---
 
