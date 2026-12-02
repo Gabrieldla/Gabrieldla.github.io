@@ -355,17 +355,25 @@ git commit --amend --no-edit -s                     # lo arregla
 
 ### Cómo demostramos que el bug era real
 
-No basta con que las pruebas propias pasen: eso solo demuestra que el código hace lo que uno quiso. Para demostrar que el **bug existía**, dejamos el arreglo entero puesto y revertimos **una sola línea** —la que filtra los parámetros— y volvimos a correr:
+No basta con que las pruebas propias pasen: eso solo demuestra que el código hace lo que uno quiso. Para demostrar que el **bug existía** hay que verlas fallar contra el comportamiento anterior.
 
-| | Código original | Con el arreglo |
+El primer intento fue revertir el archivo entero a su versión original. **No compila:** el arreglo añade un cuarto parámetro a `toSubscriptionAlterSQL`, y las pruebas nuevas lo pasan, así que contra la firma antigua el paquete ni siquiera se construye.
+
+La forma correcta es desactivar **solo la lógica**, dejando la firma intacta: un `return parameters` al principio de `dropUnchangedEnabledOnlyParameters` devuelve el comportamiento viejo —reenviarlo todo— sin romper la compilación. Ejecutado el 01/12/2026 en un contenedor `golang:1.27`:
+
+| | Comportamiento original | Con el arreglo |
 |---|---|---|
-| Resultado | ❌ **5 fallos** de 216 | ✅ **216 pasan** |
+| Resultado | ❌ `212 Passed \| 4 Failed` | ✅ `216 Passed \| 0 Failed` |
 
-Aislar la línea responsable es más limpio que revertir el archivo entero, porque deja claro **exactamente** qué la causaba.
+Las cuatro que caen son las que describen el comportamiento nuevo. Las otras dos pasan en ambos casos, porque describen comportamiento que no debía cambiar.
+
+Aislar la lógica responsable es más limpio que revertir el archivo entero, porque deja claro **exactamente** qué la causaba — y porque, como se vio, revertirlo entero ni siquiera es posible.
 
 ---
 
 ## 7. Estado del PR al momento de la entrega
+
+Verificado contra la API de GitHub el **01/12/2026**.
 
 | | |
 |---|---|
