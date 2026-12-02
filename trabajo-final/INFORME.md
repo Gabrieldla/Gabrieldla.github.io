@@ -277,16 +277,21 @@ El nombre `dev/11810` no lo inventamos: miramos los PRs recientes del proyecto y
 
 ### Commits
 
-Un solo commit, con mensaje en formato *Conventional Commits* y firmado con DCO:
+Un solo commit, con mensaje en formato *Conventional Commits* y firmado con DCO por los dos integrantes:
 
 ```
 fix(subscription): do not re-send unchanged failover and two_phase
 ...
 Closes #11810
+
 Signed-off-by: Gabriel De la Rivera <202220427@urp.edu.pe>
+Co-authored-by: Rafael Sergio Alarcón Romero <202220909@urp.edu.pe>
+Signed-off-by: Rafael Sergio Alarcón Romero <202220909@urp.edu.pe>
 ```
 
 El cuerpo del mensaje explica el síntoma, la causa, la solución y lo que **no** arregla. `Closes #11810` hace que GitHub cierre la issue automáticamente cuando el PR se integre.
+
+**Sobre la coautoría.** El trabajo fue de los dos, pero el commit salió firmado solo por uno. Lo corregimos el 01/12 reescribiendo el mensaje con `git commit --amend` y subiéndolo con `git push --force-with-lease`, que se niega a sobrescribir la rama si alguien la hubiera tocado entretanto. Las tres líneas van juntas, sin línea en blanco entre ellas: GitHub solo interpreta los *trailers* del último párrafo, y una línea vacía en medio habría hecho que `Co-authored-by` se ignorara. El bot de DCO revalidó el commit y lo aceptó.
 
 ### El pull request
 
